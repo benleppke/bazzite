@@ -4,7 +4,8 @@
     "config:best-practices",
   ],
 
-  "rebaseWhen": "never",
+  "rebaseWhen": "auto",
+  "platformAutomerge": true,
 
   "customManagers": [
     {
@@ -55,6 +56,12 @@
       "matchUpdateTypes": ["pin", "pinDigest"]
     },
     {
+      // GitHub Actions are pinned by SHA; routine SHA bumps can merge on green.
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true
+    },
+    {
       "enabled": false,
       "matchUpdateTypes": ["digest", "pinDigest", "pin"],
       "matchDepTypes": ["container"],
@@ -68,13 +75,23 @@
       "matchUpdateTypes": ["digest", "pinDigest", "pin"],
     },
     {
-      "automerge": true,
+      // One PR, one build cycle for the layered packages.
+      "groupName": "layered GNOME packages",
+      "groupSlug": "layered-gnome-packages",
       "matchPackageNames": [
         "benleppke/nautilus-custom-icon-name",
         "benleppke/papirus-folder-icons",
         "benleppke/tiling-shell",
         "benleppke/rounded-window-corners"
-      ]
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      // Majors still need eyes, even for the grouped packages.
+      "matchUpdateTypes": ["major"],
+      "automerge": false
     },
   ]
 }
