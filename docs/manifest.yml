@@ -1,0 +1,5 @@
+# Project manifest — see https://gitlab.com/benleppke/project-standards
+
+icon:
+  app: icon/app.svg
+  project: icon/project.svg
