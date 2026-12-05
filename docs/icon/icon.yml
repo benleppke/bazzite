@@ -1,0 +1,13 @@
+artwork:
+  file: artwork.svg
+  color: "#FFFFFF"
+  scale: 1.0
+
+tile:
+  shape: rounded-square
+  radius: 22%
+  background:
+    type: solid
+    color: "#8C96FF"
+
+favicon: false
