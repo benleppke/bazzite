@@ -1,0 +1,8 @@
+[ghostty]
+name=Ghostty (pgdev COPR)
+baseurl=https://download.copr.fedorainfracloud.org/results/pgdev/ghostty/fedora-$releasever-$basearch/
+enabled=0
+gpgcheck=1
+repo_gpgcheck=0
+skip_if_unavailable=True
+gpgkey=https://download.copr.fedorainfracloud.org/results/pgdev/ghostty/pubkey.gpg
