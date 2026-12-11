@@ -12,6 +12,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     CONTENT_HASH=$CONTENT_HASH \
     /ctx/pre-build.sh && \
     /ctx/core-packages.sh && \
+    /ctx/terminal.sh && \
     /ctx/docker.sh && \
     /ctx/gnome-shell.sh && \
     /ctx/cursor-theme.sh && \
