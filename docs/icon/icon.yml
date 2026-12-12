@@ -1,7 +1,7 @@
 artwork:
   file: artwork.svg
   color: "#FFFFFF"
-  scale: 1.0
+  scale: 0.9
 
 tile:
   shape: rounded-square
