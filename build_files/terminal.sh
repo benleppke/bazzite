@@ -9,9 +9,12 @@ echo "Running terminal script..."
 # scottames/ghostty COPR, so no post-install strip step is needed.
 dnf5 install -y --enablerepo=ghostty ghostty
 
-# Nautilus context menu entry + Ctrl+Alt+T. Fedora patches the built-in
-# "Open in Console" action to launch Ptyxis directly, so this is how Ghostty
-# gets into Files.
-dnf5 install -y --enablerepo=nautilus-open-any-terminal nautilus-open-any-terminal
+# Ghostty 1.4+ ships its own Nautilus extension
+# (/usr/share/nautilus-python/extensions/ghostty.py), which provides
+# "Open in Ghostty" in Files. Do not also install
+# nautilus-open-any-terminal configured for ghostty: both extensions
+# register the same item and Files shows it twice.
+# Ctrl+Alt+T comes from the GNOME custom keybinding in
+# system_files/etc/dconf/db/local.d/00-gnome-defaults.conf.
 
 ghostty +version
