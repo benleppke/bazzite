@@ -13,8 +13,8 @@ dnf5 install -y \
 
 # GNOME Shell extensions from repo.benleppke.com
 echo "Installing GNOME Shell extensions from repo.benleppke.com..."
-dnf5 install -y --enablerepo=benleppke gnome-extension-tiling-shell-0.4.14
-dnf5 install -y --enablerepo=benleppke gnome-extension-rounded-window-corners-0.2.8
+dnf5 install -y --enablerepo=benleppke gnome-extension-tiling-shell-0.4.15
+dnf5 install -y --enablerepo=benleppke gnome-extension-rounded-window-corners-0.2.9
 
 # Additional Papirus Icons
 
