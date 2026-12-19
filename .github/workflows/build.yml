@@ -4,9 +4,9 @@ on:
   pull_request:
     branches:
       - main
-  schedule:
-    # Runs at 08:10 UTC (2:10 AM CST / 3:10 AM CDT)
-    - cron: '10 8 * * *'
+  # Daily 08:10 UTC builds are dispatched via workflow_dispatch by the
+  # github_runner Ansible role's host scheduler; GitHub's `schedule` trigger is
+  # best-effort and can run hours late.
   push:
     branches:
       - main

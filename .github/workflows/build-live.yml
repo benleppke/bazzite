@@ -19,9 +19,9 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    # Weekly on Sunday at 02:00 UTC, ahead of the daily image build at 08:10.
-    - cron: '0 2 * * 0'
+  # Weekly Sunday 02:00 UTC ISO builds are dispatched via workflow_dispatch by
+  # the github_runner Ansible role's host scheduler; GitHub's `schedule`
+  # trigger is best-effort and can run hours late.
 
 env:
   IMAGE_REGISTRY: "ghcr.io/${{ github.repository_owner }}"
