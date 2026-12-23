@@ -25,7 +25,11 @@ MSTT_RPM_SHA256="55d7f3a86533225634ff3ea2384b4356d9665a29cc7eeacff16602a1714afbb
 curl -fsSL -o "$MSTT_RPM" \
   "https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm"
 echo "${MSTT_RPM_SHA256}  ${MSTT_RPM}" | sha256sum -c -
-dnf5 install -y "$MSTT_RPM"
+dnf5 install -y cabextract curl fontconfig xorg-x11-font-utils
+# The 2013 package lacks header digests/signatures that Fedora's rpm
+# verifies by default; we verified it with sha256sum above, so skip them.
+rpm -Uvh --nodigest --nosignature "$MSTT_RPM"
+test -s /usr/share/fonts/msttcore/trebuc.ttf
 rm -f "$MSTT_RPM"
 
 # Codium
