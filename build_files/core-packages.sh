@@ -15,8 +15,18 @@ dnf5 install -y \
 #   dotnet-sdk-8.0
 
 # Install Microsoft fonts
-dnf5 -y copr enable dawid/better_fonts \
- && dnf5 install -y --enablerepo=dawid/better_fonts mscorefonts
+# The dawid/better_fonts COPR does not provide mscorefonts for Fedora and
+# only ships free replacements. The mscorefonts2 installer downloads the
+# original Microsoft Core fonts (including Trebuchet MS) and ClearType
+# fonts from Source Forge in its post-install script. Keep the download
+# pinned so an upstream change cannot silently alter the image.
+MSTT_RPM="/tmp/msttcore-fonts-installer-2.6-1.noarch.rpm"
+MSTT_RPM_SHA256="55d7f3a86533225634ff3ea2384b4356d9665a29cc7eeacff16602a1714afbb4"
+curl -fsSL -o "$MSTT_RPM" \
+  "https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm"
+echo "${MSTT_RPM_SHA256}  ${MSTT_RPM}" | sha256sum -c -
+dnf5 install -y "$MSTT_RPM"
+rm -f "$MSTT_RPM"
 
 # Codium
 dnf5 install -y \
